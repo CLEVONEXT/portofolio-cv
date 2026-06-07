@@ -1,0 +1,277 @@
+/* RESET */
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+/* BODY */
+body{
+    background: #e3e38c;
+    color: rgb(255, 255, 255);
+}
+
+/* SIDEBAR */
+.sidebar-nav{
+    width: 250px;
+    height: 100vh;
+    background: hsl(0, 0%, 0%);
+    position: fixed;
+    left: 0;
+    top: 0;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    padding: 30px 20px;
+    border-right: 1px solid rgba(128, 0, 255, 0.3);
+}
+
+/* LOGO */
+.logo{
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.logo img{
+    width: 100px;
+    height: 100px;
+    object-fit: contain;
+
+    margin-bottom: 10px;
+
+    filter: drop-shadow(0 0 10px purple);
+}
+
+.logo p{
+    font-size: 22px;
+    font-weight: bold;
+    color: white;
+    letter-spacing: 2px;
+}
+
+/* MENU */
+.nav-link{
+    width: 100%;
+
+    text-decoration: none;
+    color: white;
+
+    padding: 15px;
+    margin: 8px 0;
+
+    border-radius: 12px;
+
+    transition: 0.3s;
+    text-align: center;
+}
+
+.nav-link:hover{
+    background: rgba(128, 0, 255, 0.2);
+    color: #bb86fc;
+
+    transform: translateX(5px);
+}
+
+/* TABLET */
+@media screen and (max-width: 900px){
+
+    .sidebar-nav{
+        width: 200px;
+    }
+
+    .logo img{
+        width: 80px;
+        height: 80px;
+    }
+
+    .logo p{
+        font-size: 18px;
+    }
+
+    .nav-link{
+        padding: 12px;
+        font-size: 14px;
+    }
+
+}
+
+/* MOBILE */
+@media screen and (max-width: 600px){
+
+    .sidebar-nav{
+        width: 100%;
+        height: auto;
+
+        position: relative;
+
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+
+        padding: 15px 20px;
+    }
+
+    .logo{
+        display: flex;
+        align-items: center;
+        gap: 10px;
+
+        margin-bottom: 0;
+    }
+
+    .logo img{
+        width: 50px;
+        height: 50px;
+        margin-bottom: 0;
+    }
+
+    .logo p{
+        font-size: 16px;
+    }
+
+    .nav-link{
+        width: auto;
+        margin: 0 5px;
+        padding: 10px;
+        font-size: 12px;
+    }
+
+}
+
+/* =========================
+   CONTACT
+========================= */
+.contact{
+    margin-left: 250px;
+
+    min-height: 100vh;
+
+    padding: 50px 30px;
+
+    background: #e3e38c;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+/* TITLE */
+.contact-title{
+    font-size: 42px;
+
+    margin-bottom: 40px;
+
+    letter-spacing: 4px;
+
+    color: #111;
+}
+
+/* CONTAINER */
+.contact-container{
+    width: 100%;
+    max-width: 700px;
+
+    display: grid;
+
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+
+    gap: 20px;
+}
+
+/* CARD */
+.contact-card{
+    background: white;
+
+    padding: 25px;
+
+    border-radius: 20px;
+
+    text-decoration: none;
+
+    color: #111;
+
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    font-size: 18px;
+    font-weight: bold;
+
+    transition: 0.3s ease;
+
+    box-shadow:
+    0 10px 25px rgba(0,0,0,0.1);
+}
+
+/* ICON */
+.contact-card i{
+    font-size: 28px;
+}
+
+/* HOVER */
+.contact-card:hover{
+    transform: translateY(-5px);
+
+    background: black;
+
+    color: white;
+
+    box-shadow:
+    0 15px 35px rgba(0,0,0,0.2);
+}
+
+/* MOBILE */
+@media screen and (max-width: 600px){
+
+    .contact{
+        margin-left: 0;
+
+        padding: 30px 20px;
+    }
+
+    .contact-title{
+        font-size: 28px;
+    }
+
+    .contact-container{
+        grid-template-columns: 1fr;
+    }
+
+}
+
+/* ACTIVE NAV */
+.active{
+    background: rgba(128, 0, 255, 0.2);
+
+    color: #bb86fc !important;
+
+    box-shadow:
+    0 0 15px rgba(128,0,255,0.2);
+}
+
+/* ANIMATION */
+.about-card,
+.portfolio-card,
+.contact-card{
+
+    opacity: 0;
+
+    transform: translateY(30px);
+
+    transition:
+    opacity 0.6s ease,
+    transform 0.6s ease;
+}
+
+.show{
+    opacity: 1;
+
+    transform: translateY(0);
+}
